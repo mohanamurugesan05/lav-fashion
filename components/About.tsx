@@ -8,9 +8,15 @@ export default function About() {
 
           {/* Left: Image or logo */}
           <div className="flex items-center justify-center animate-fade-up">
-            <div className="w-full max-w-sm rounded-[28px] overflow-hidden shadow-2xl">
-              <div className="aspect-[4/5] w-full max-h-[62vh] bg-white">
-                <Image src="/images/logo.jpeg" alt="Lavyné Boutique" fill className="object-cover" sizes="(min-width: 768px) 40vw, 80vw" />
+            <div className="w-full max-w-sm overflow-hidden rounded-[28px] bg-white p-4 shadow-2xl sm:p-6">
+              <div className="relative aspect-[4/5] w-full max-h-[62vh] min-h-[280px] bg-white sm:min-h-[340px]">
+                <Image
+                  src="/images/logo.jpeg"
+                  alt="Lavyné Boutique"
+                  fill
+                  className="object-contain object-center"
+                  sizes="(min-width: 768px) 40vw, 80vw"
+                />
               </div>
             </div>
           </div>
