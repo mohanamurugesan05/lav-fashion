@@ -44,7 +44,7 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <a
           href="#home"
-          className="flex items-center gap-3 transition-transform duration-300 hover:-translate-y-0.5"
+          className="flex min-w-0 items-center gap-3 transition-transform duration-300 hover:-translate-y-0.5"
           onClick={(e) => {
             e.preventDefault();
             const el = document.getElementById("home");
@@ -56,10 +56,10 @@ export default function Navbar() {
           <img
             src="/images/logo.jpeg"
             alt="Lavyné Fashion logo"
-            className="h-11 w-11 rounded-full object-cover ring-2 ring-amber-200/80"
+            className="h-10 w-10 rounded-full object-cover ring-2 ring-amber-200/80 sm:h-11 sm:w-11"
           />
           <span
-            className="text-xl font-semibold tracking-[0.08em] text-stone-800 sm:text-2xl"
+            className="truncate text-base font-semibold tracking-[0.08em] text-stone-800 sm:text-xl lg:text-2xl"
             style={{ fontFamily: '"Playfair Display", serif' }}
           >
             Lavyné Fashion
@@ -109,7 +109,7 @@ export default function Navbar() {
           </a>
         </nav>
 
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex items-center gap-2 md:hidden">
           <a
             href="https://wa.me/916380194250"
             target="_blank"
@@ -122,7 +122,7 @@ export default function Navbar() {
           <button
             type="button"
             aria-label="Toggle navigation"
-            className="rounded-full border border-stone-300 bg-white/70 p-2 text-stone-700 transition-all duration-300 hover:border-amber-400 hover:text-amber-700"
+            className="rounded-full border border-stone-300 bg-white/80 p-2.5 text-stone-700 transition-all duration-300 hover:border-amber-400 hover:text-amber-700"
             onClick={() => setIsMenuOpen((prev) => !prev)}
           >
             <svg
@@ -133,17 +133,9 @@ export default function Navbar() {
               viewBox="0 0 24 24"
             >
               {isMenuOpen ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M6 18L18 6M6 6l12 12"
-                />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M4 8h16M4 16h16"
-                />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 8h16M4 16h16" />
               )}
             </svg>
           </button>
@@ -152,7 +144,7 @@ export default function Navbar() {
 
       {isMenuOpen && (
         <div className="border-t border-amber-200/70 bg-[#f8efe2]/95 px-4 py-4 shadow-sm md:hidden">
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2">
             {navItems.map((item) => {
               const isActive = activeLink === item.label;
               const id = item.href.replace("#", "");
@@ -168,7 +160,7 @@ export default function Navbar() {
                     setActiveLink(item.label);
                     setIsMenuOpen(false);
                   }}
-                  className={`rounded-lg px-3 py-2 text-sm font-medium uppercase tracking-[0.2em] transition-all duration-300 ${
+                  className={`rounded-xl px-3 py-2.5 text-sm font-medium uppercase tracking-[0.2em] transition-all duration-300 ${
                     isActive
                       ? "border-l-4 border-amber-500 bg-amber-50/80 text-amber-700"
                       : "text-stone-700 hover:bg-white/70 hover:text-amber-700"

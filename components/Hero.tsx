@@ -33,27 +33,31 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="home" className="bg-[#F8F2EB] h-screen" style={{ scrollMarginTop: '80px' }}>
-      <div className="mx-auto max-w-7xl h-full px-4 lg:px-12 flex items-center">
-        <div className="grid w-full items-center gap-8 md:gap-12 md:[grid-template-columns:0.46fr_0.54fr]">
-
-          {/* Left: Text content */}
-          <div className="order-1 md:order-1 pr-2 md:pr-6 lg:pr-10 space-y-5">
+    <section
+      id="home"
+      className="overflow-x-hidden bg-[#F8F2EB] px-4 py-6 sm:px-6 sm:py-8 md:h-screen md:px-8 lg:px-12 lg:py-0"
+      style={{ scrollMarginTop: "80px" }}
+    >
+      <div className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-7xl items-center md:h-full">
+        <div className="grid w-full items-center gap-6 sm:gap-8 md:gap-12 md:[grid-template-columns:0.46fr_0.54fr]">
+          <div className="order-1 flex flex-col items-center text-center md:order-1 md:items-start md:pr-6 md:text-left lg:pr-10">
             <p
-              className="text-[40px] md:text-[54px] lg:text-[62px] leading-none uppercase tracking-[0.22em] font-semibold text-stone-900 opacity-0 animate-fade-up"
-              style={{ fontFamily: '"Playfair Display", serif', animationDelay: '180ms' }}
+              className="text-[2.1rem] font-semibold uppercase leading-none tracking-[0.22em] text-stone-900 opacity-0 animate-fade-up sm:text-[2.7rem] md:text-[54px] lg:text-[62px]"
+              style={{ fontFamily: '"Playfair Display", serif', animationDelay: "180ms" }}
             >
-              <span className="block">Lavyné <span className="text-[#B68A3D]">Fashion</span></span>
+              <span className="block">
+                Lavyné <span className="text-[#B68A3D]">Fashion</span>
+              </span>
             </p>
 
-            <div className="mb-5 min-h-[1.75rem] overflow-hidden flex justify-center">
+            <div className="mb-4 flex min-h-[1.75rem] w-full items-center justify-center overflow-hidden md:justify-start">
               <p
-                className={`text-lg md:text-xl font-medium text-[#B68A3D] text-center transition-all duration-700 ease-in-out ${
-                  quoteVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-3"
+                className={`text-base font-medium text-[#B68A3D] transition-all duration-700 ease-in-out sm:text-lg md:text-xl ${
+                  quoteVisible ? "translate-y-0 opacity-100" : "-translate-y-3 opacity-0"
                 }`}
                 style={{
                   fontFamily: '"Playfair Display", serif',
-                  animation: 'floatSlow 6s ease-in-out infinite alternate',
+                  animation: "floatSlow 6s ease-in-out infinite alternate",
                 }}
               >
                 {quotes[quoteIndex]}
@@ -61,27 +65,28 @@ export default function Hero() {
             </div>
 
             <h1
-              className="text-3xl md:text-5xl leading-tight mb-2 text-stone-900 tracking-[0.05em] font-semibold opacity-0 animate-fade-up"
-              style={{ fontFamily: '"Playfair Display", serif', animationDelay: '240ms' }}
+              className="mb-2 max-w-[15ch] text-[1.7rem] font-semibold leading-tight tracking-[0.05em] text-stone-900 opacity-0 animate-fade-up sm:text-[2.2rem] md:text-5xl"
+              style={{ fontFamily: '"Playfair Display", serif', animationDelay: "240ms" }}
             >
               Wear Confidence. Wear Lavyné.
             </h1>
 
             <p
-              className="text-[18px] md:text-[20px] text-stone-700 leading-relaxed max-w-xl opacity-0 animate-fade-up"
-              style={{ fontFamily: '"Poppins", sans-serif', animationDelay: '300ms' }}
+              className="max-w-xl text-[0.95rem] leading-relaxed text-stone-700 opacity-0 animate-fade-up sm:text-[1.05rem] md:text-[20px]"
+              style={{ fontFamily: '"Poppins", sans-serif', animationDelay: "300ms" }}
             >
               Luxury Customized &amp; Casual Wear for Every Woman.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 sm:gap-4 opacity-0 animate-fade-up"
-              style={{ animationDelay: '360ms' }}
+            <div
+              className="mt-5 flex w-full flex-col gap-3 opacity-0 animate-fade-up sm:flex-row sm:gap-4"
+              style={{ animationDelay: "360ms" }}
             >
               <a
                 href="https://wa.me/916380194250"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center rounded-full bg-[#C8A46A] px-6 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:bg-[#b29255]"
+                className="inline-flex w-full items-center justify-center rounded-full bg-[#C8A46A] px-6 py-3.5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#b29255] hover:shadow-lg sm:w-auto"
                 style={{ fontFamily: '"Poppins", sans-serif' }}
               >
                 Order on WhatsApp
@@ -90,7 +95,7 @@ export default function Hero() {
               <a
                 href="#collections"
                 onClick={scrollToCollections}
-                className="inline-flex items-center justify-center rounded-full border border-stone-900 bg-white px-6 py-3 text-sm font-medium text-stone-900 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                className="inline-flex w-full items-center justify-center rounded-full border border-stone-900 bg-white px-6 py-3.5 text-sm font-medium text-stone-900 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg sm:w-auto"
                 style={{ fontFamily: '"Poppins", sans-serif' }}
               >
                 View Collections
@@ -98,22 +103,20 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right: Portrait image card (4:5) */}
-          <div className="order-2 md:order-2 flex justify-center md:justify-end">
-            <div className="relative w-full max-w-[620px] rounded-[32px] overflow-hidden shadow-[0_24px_55px_rgba(0,0,0,0.1)]">
-              <div className="aspect-[4/5] w-full max-h-[74vh] md:max-h-[68vh]">
+          <div className="order-2 flex justify-center md:order-2 md:justify-end">
+            <div className="relative w-full max-w-[620px] overflow-hidden rounded-[24px] shadow-[0_24px_55px_rgba(0,0,0,0.1)] sm:rounded-[28px] md:rounded-[32px]">
+              <div className="aspect-[4/5] w-full overflow-hidden">
                 <Image
                   src="/images/hero.jpeg"
                   alt="Lavyné featured dress"
                   fill
                   sizes="(min-width: 1024px) 55vw, 90vw"
-                  className="object-cover"
+                  className="h-full w-full object-cover object-center"
                   priority
                 />
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
