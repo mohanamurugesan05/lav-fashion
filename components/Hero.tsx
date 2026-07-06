@@ -79,14 +79,14 @@ export default function Hero() {
             </p>
 
             <div
-              className="mt-5 flex w-full flex-col gap-3 opacity-0 animate-fade-up sm:flex-row sm:gap-4"
+              className="mt-5 hidden w-full flex-col gap-3 opacity-0 animate-fade-up md:flex md:flex-row md:gap-4"
               style={{ animationDelay: "360ms" }}
             >
               <a
                 href="https://wa.me/916380194250"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex w-full items-center justify-center rounded-full bg-[#C8A46A] px-6 py-3.5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#b29255] hover:shadow-lg sm:w-auto"
+                className="inline-flex w-full items-center justify-center rounded-full bg-[#C8A46A] px-6 py-3.5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#b29255] hover:shadow-lg md:w-auto"
                 style={{ fontFamily: '"Poppins", sans-serif' }}
               >
                 Order on WhatsApp
@@ -95,7 +95,7 @@ export default function Hero() {
               <a
                 href="#collections"
                 onClick={scrollToCollections}
-                className="inline-flex w-full items-center justify-center rounded-full border border-stone-900 bg-white px-6 py-3.5 text-sm font-medium text-stone-900 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg sm:w-auto"
+                className="inline-flex w-full items-center justify-center rounded-full border border-stone-900 bg-white px-6 py-3.5 text-sm font-medium text-stone-900 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg md:w-auto"
                 style={{ fontFamily: '"Poppins", sans-serif' }}
               >
                 View Collections
@@ -105,17 +105,38 @@ export default function Hero() {
 
           <div className="order-2 flex justify-center md:order-2 md:justify-end">
             <div className="relative w-full max-w-[620px] overflow-hidden rounded-[24px] shadow-[0_24px_55px_rgba(0,0,0,0.1)] sm:rounded-[28px] md:rounded-[32px]">
-              <div className="aspect-[4/5] w-full overflow-hidden">
+              <div className="aspect-[4/5] w-full overflow-hidden bg-[#efe5d8]">
                 <Image
                   src="/images/hero.jpeg"
                   alt="Lavyné featured dress"
                   fill
                   sizes="(min-width: 1024px) 55vw, 90vw"
-                  className="h-full w-full object-cover object-center"
+                  className="h-full w-full object-contain object-center md:object-cover"
                   priority
                 />
               </div>
             </div>
+          </div>
+
+          <div className="order-3 mt-6 flex w-full flex-col gap-3 md:hidden">
+            <a
+              href="https://wa.me/916380194250"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex w-full items-center justify-center rounded-full bg-[#C8A46A] px-6 py-3.5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#b29255] hover:shadow-lg"
+              style={{ fontFamily: '"Poppins", sans-serif' }}
+            >
+              Order on WhatsApp
+            </a>
+
+            <a
+              href="#collections"
+              onClick={scrollToCollections}
+              className="inline-flex w-full items-center justify-center rounded-full border border-stone-900 bg-white px-6 py-3.5 text-sm font-medium text-stone-900 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+              style={{ fontFamily: '"Poppins", sans-serif' }}
+            >
+              View Collections
+            </a>
           </div>
         </div>
       </div>
