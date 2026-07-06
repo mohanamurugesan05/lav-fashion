@@ -2,19 +2,19 @@ import Image from "next/image";
 
 export default function About() {
   return (
-    <section id="about" className="h-screen px-6 md:px-12 bg-[#F8F2EB] overflow-hidden" style={{ scrollMarginTop: '80px' }}>
-      <div className="mx-auto max-w-6xl h-full flex items-center">
-        <div className="grid w-full grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+    <section id="about" className="min-h-screen overflow-hidden bg-[#F8F2EB] px-5 py-16 md:h-screen md:px-12 md:py-0" style={{ scrollMarginTop: '80px' }}>
+      <div className="mx-auto flex h-full max-w-6xl items-center">
+        <div className="grid w-full grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-12">
 
           {/* Left: Image or logo */}
-          <div className="flex items-center justify-center animate-fade-up">
-            <div className="w-full max-w-sm overflow-hidden rounded-[28px] bg-white p-4 shadow-2xl sm:p-6">
-              <div className="relative aspect-[4/5] w-full max-h-[62vh] min-h-[280px] bg-white sm:min-h-[340px]">
+          <div className="flex animate-fade-up items-center justify-center">
+            <div className="w-full max-w-sm overflow-hidden rounded-[24px] bg-[#fcf8f3] p-3 shadow-[0_14px_35px_rgba(0,0,0,0.08)] sm:p-4 md:max-w-sm md:rounded-[28px] md:bg-white md:p-6 md:shadow-2xl">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-[#f7efe6] md:aspect-[4/5] md:max-h-[62vh] md:min-h-[280px] md:bg-white md:min-h-[340px]">
                 <Image
                   src="/images/logo.jpeg"
                   alt="Lavyné Boutique"
                   fill
-                  className="object-contain object-center"
+                  className="h-full w-full object-cover object-center"
                   sizes="(min-width: 768px) 40vw, 80vw"
                 />
               </div>
@@ -23,14 +23,14 @@ export default function About() {
 
           {/* Right: Text content */}
           <div className="animate-fade-up">
-            <div className="max-w-xl">
-              <div className="text-sm text-amber-400 font-semibold uppercase tracking-wide mb-2">Crafting Confidence Through Fashion</div>
+            <div className="mx-auto max-w-xl text-center md:mx-0 md:text-left">
+              <div className="mb-2 text-sm font-semibold uppercase tracking-wide text-amber-400">Crafting Confidence Through Fashion</div>
 
-              <h2 className="text-3xl md:text-4xl font-bold text-stone-900 mb-4 tracking-tight" style={{ fontFamily: '"Playfair Display", serif' }}>
+              <h2 className="mb-4 text-3xl font-bold tracking-tight text-stone-900 md:text-4xl" style={{ fontFamily: '"Playfair Display", serif' }}>
                 Our Story
               </h2>
 
-              <p className="text-stone-900 text-base md:text-lg font-medium leading-7 md:leading-8 mb-6">
+              <p className="mb-6 text-base font-medium leading-7 text-stone-900 md:text-lg md:leading-8">
                 Lavyné Fashion specializes in tailored and casual wear for women. We blend artisanal tailoring with timeless silhouettes, crafting pieces that celebrate individuality and effortless elegance.
               </p>
 
